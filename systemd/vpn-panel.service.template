@@ -1,0 +1,15 @@
+[Unit]
+Description=oremov Panel API
+After=network.target
+
+[Service]
+Environment=ADMIN_USER={{ADMIN_USER}}
+Environment=ADMIN_PASS={{ADMIN_PASS}}
+ExecStart=/opt/oremov/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000
+WorkingDirectory=/opt/oremov
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+
